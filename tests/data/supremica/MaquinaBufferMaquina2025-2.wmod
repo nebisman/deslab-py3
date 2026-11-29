@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="MaquinaBufferMaquina2022-2">
+<EventDeclList>
+<EventDecl Kind="CONTROLLABLE" Name="s1"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="e1"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="b1"/>
+<EventDecl Kind="CONTROLLABLE" Name="r1"/>
+<EventDecl Kind="CONTROLLABLE" Name="s2"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="e2"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="b2"/>
+<EventDecl Kind="CONTROLLABLE" Name="r2"/>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="PLANT" Name="Maquina1">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="D1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="240" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="O1">
+<PointGeometry>
+<Point X="416" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="C1">
+<PointGeometry>
+<Point X="336" Y="240"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="D1" Target="O1">
+<LabelBlock>
+<SimpleIdentifier Name="s1"/>
+<LabelGeometry Anchor="NW">
+<Point X="-11" Y="-28"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="328" Y="80"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="O1" Target="D1">
+<LabelBlock>
+<SimpleIdentifier Name="e1"/>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="-19"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="328" Y="112"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="O1" Target="C1">
+<LabelBlock>
+<SimpleIdentifier Name="b1"/>
+</LabelBlock>
+</Edge>
+<Edge Source="C1" Target="D1">
+<LabelBlock>
+<SimpleIdentifier Name="r1"/>
+<LabelGeometry Anchor="NW">
+<Point X="-20" Y="6"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="Maquina2">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="D1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="560" Y="304"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="O1">
+<PointGeometry>
+<Point X="736" Y="304"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="C1">
+<PointGeometry>
+<Point X="656" Y="448"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="D1" Target="O1">
+<LabelBlock>
+<SimpleIdentifier Name="s2"/>
+<LabelGeometry Anchor="NW">
+<Point X="-11" Y="-28"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="648" Y="288"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="O1" Target="D1">
+<LabelBlock>
+<SimpleIdentifier Name="e2"/>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="-19"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="648" Y="320"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="O1" Target="C1">
+<LabelBlock>
+<SimpleIdentifier Name="b2"/>
+</LabelBlock>
+</Edge>
+<Edge Source="C1" Target="D1">
+<LabelBlock>
+<SimpleIdentifier Name="r2"/>
+<LabelGeometry Anchor="NW">
+<Point X="-20" Y="6"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="E12">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="B0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="112" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="B1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="288" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="B0" Target="B1">
+<LabelBlock>
+<SimpleIdentifier Name="e1"/>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="-25"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="200" Y="96"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B1" Target="B0">
+<LabelBlock>
+<SimpleIdentifier Name="s2"/>
+<LabelGeometry Anchor="NW">
+<Point X="-14" Y="11"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="200" Y="128"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B0" Target="B0">
+<LabelBlock>
+<SimpleIdentifier Name="s1"/>
+<LabelGeometry Anchor="NW">
+<Point X="-21" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="135" Y="56"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="E34">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="S00">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="128" Y="144"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S10">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="320" Y="144"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="S00" Target="S10">
+<LabelBlock>
+<SimpleIdentifier Name="b2"/>
+<LabelGeometry Anchor="NW">
+<Point X="-10" Y="-27"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="224" Y="128"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S10" Target="S00">
+<LabelBlock>
+<SimpleIdentifier Name="r2"/>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="9"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="224" Y="160"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S00" Target="S00">
+<LabelBlock>
+<SimpleIdentifier Name="s1"/>
+<SimpleIdentifier Name="r1"/>
+<LabelGeometry Anchor="NW">
+<Point X="-18" Y="-27"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="101" Y="100"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>

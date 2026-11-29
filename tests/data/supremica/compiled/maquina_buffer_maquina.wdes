@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="maquina_buffer_maquina">
+<B:Comment>Classical example. The specification is uncontrollable. Neat example of where 'supervisor reduction' works perfectly. Try modular controllability synthesis, with 'purge' and 'supervisor reduction'.</B:Comment>
+<EventList>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+<Event Kind="PROPOSITION" Name=":forbidden"/>
+<Event Kind="UNCONTROLLABLE" Name="Breakdown1"/>
+<Event Kind="UNCONTROLLABLE" Name="Breakdown2"/>
+<Event Kind="UNCONTROLLABLE" Name="End1"/>
+<Event Kind="UNCONTROLLABLE" Name="End2"/>
+<Event Kind="CONTROLLABLE" Name="Repair1"/>
+<Event Kind="CONTROLLABLE" Name="Repair2"/>
+<Event Kind="CONTROLLABLE" Name="s1"/>
+<Event Kind="CONTROLLABLE" Name="Start1"/>
+<Event Kind="CONTROLLABLE" Name="Start2"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="SPEC" Name="Buffer">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="End1"/>
+<EventRef Name="Start2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="Empty">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="Full"/>
+</StateList>
+<TransitionList>
+<Transition Source="Empty" Event="End1" Target="Full"/>
+<Transition Source="Full" Event="Start2" Target="Empty"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="PrioritizeRepairOfMachine2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="Breakdown2"/>
+<EventRef Name="Repair1"/>
+<EventRef Name="Repair2"/>
+</EventRefList>
+<StateList>
+<State Name="TwoDown"/>
+<State Initial="true" Name="TwoOK">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="TwoDown" Event="Repair2" Target="TwoOK"/>
+<Transition Source="TwoOK" Event="Breakdown2" Target="TwoDown"/>
+<Transition Source="TwoOK" Event="Repair1" Target="TwoOK"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="Machine2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="Breakdown2"/>
+<EventRef Name="End2"/>
+<EventRef Name="Repair2"/>
+<EventRef Name="Start2"/>
+</EventRefList>
+<StateList>
+<State Name="Down2"/>
+<State Initial="true" Name="Idle2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="Processing2"/>
+</StateList>
+<TransitionList>
+<Transition Source="Down2" Event="Repair2" Target="Idle2"/>
+<Transition Source="Idle2" Event="Start2" Target="Processing2"/>
+<Transition Source="Processing2" Event="Breakdown2" Target="Down2"/>
+<Transition Source="Processing2" Event="End2" Target="Idle2"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="Machine1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="s1"/>
+</EventRefList>
+<StateList>
+<State Name="C"/>
+<State Initial="true" Name="D">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="O"/>
+</StateList>
+<TransitionList>
+<Transition Source="D" Event="s1" Target="O"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

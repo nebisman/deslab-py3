@@ -1,0 +1,1382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="bote_hombre_cabra_lobo_repollo_2025-2">
+<EventDeclList>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+<EventDecl Kind="PROPOSITION" Name=":forbidden"/>
+<EventDecl Kind="CONTROLLABLE" Name="c"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_ha"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_ha"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_hf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_hf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_la"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_lf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_lf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_la"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_ca"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_cf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_cf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_ca"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_ra"/>
+<EventDecl Kind="CONTROLLABLE" Name="bi_rf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_rf"/>
+<EventDecl Kind="CONTROLLABLE" Name="bd_ra"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="PLANT" Name="bote">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="BI">
+<PointGeometry>
+<Point X="224" Y="128"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="BD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="352" Y="128"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="BI" Target="BD">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+<LabelGeometry Anchor="NW">
+<Point X="-7" Y="-20"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="288" Y="112"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="BD" Target="BI">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+<LabelGeometry Anchor="NW">
+<Point X="-4" Y="6"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="288" Y="144"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="hombre">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="HI">
+<PointGeometry>
+<Point X="240" Y="160"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="HB">
+<PointGeometry>
+<Point X="384" Y="160"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="HD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="528" Y="160"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="HI" Target="HB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ha"/>
+<LabelGeometry Anchor="NW">
+<Point X="-18" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="312" Y="144"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="HB" Target="HD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_hf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-6" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="456" Y="144"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="HB" Target="HI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_hf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="14"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="312" Y="176"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="HD" Target="HB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ha"/>
+<LabelGeometry Anchor="NW">
+<Point X="-15" Y="16"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="456" Y="176"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="lobo">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="LI">
+<PointGeometry>
+<Point X="160" Y="160"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="LB">
+<PointGeometry>
+<Point X="304" Y="160"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="LD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="448" Y="160"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="LI" Target="LB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="-18" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="232" Y="144"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="LB" Target="LD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-13" Y="-37"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="376" Y="144"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="LB" Target="LI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="14"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="232" Y="176"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="LD" Target="LB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_la"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="376" Y="176"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="cabra">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="CI">
+<PointGeometry>
+<Point X="240" Y="144"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CB">
+<PointGeometry>
+<Point X="384" Y="144"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="528" Y="144"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="CI" Target="CB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="-18" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="312" Y="128"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB" Target="CD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-13" Y="-37"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="456" Y="128"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB" Target="CI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="14"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="312" Y="160"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD" Target="CB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="456" Y="160"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="repollo">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="RI">
+<PointGeometry>
+<Point X="256" Y="176"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="RB">
+<PointGeometry>
+<Point X="384" Y="176"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="RD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="528" Y="176"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="RI" Target="RB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="-18" Y="-32"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="320" Y="162"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="RB" Target="RD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-13" Y="-37"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="456" Y="160"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="RB" Target="RI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="14"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="320" Y="190"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="RD" Target="RB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="11"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="456" Y="192"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="Esp_CabraLobo">
+<Graph>
+<NodeList>
+<SimpleNode Name="CB.LB">
+<PointGeometry>
+<Point X="233" Y="232"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CB.LD">
+<PointGeometry>
+<Point X="243" Y="386"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CB.LI">
+<PointGeometry>
+<Point X="224" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD.LB">
+<PointGeometry>
+<Point X="387" Y="223"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD.LD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="391" Y="372"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD.LI">
+<PointGeometry>
+<Point X="372" Y="75"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CI.LB">
+<PointGeometry>
+<Point X="79" Y="241"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CI.LD">
+<PointGeometry>
+<Point X="94" Y="388"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Initial="true" Name="CI.LI">
+<PointGeometry>
+<Point X="76" Y="92"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="CB.LB" Target="CB.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="250" Y="315"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LB" Target="CB.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="239" Y="147"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LB" Target="CD.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="318" Y="238"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LB" Target="CI.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="150" Y="248"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LD" Target="CB.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="227" Y="317"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LD" Target="CD.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="324" Y="405"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LD" Target="CI.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="165" Y="414"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LI" Target="CB.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="217" Y="148"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LI" Target="CD.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="304" Y="70"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LI" Target="CI.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="143" Y="79"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LB" Target="CB.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="317" Y="216"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LB" Target="CD.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="417" Y="301"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LB" Target="CD.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="406" Y="142"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LD" Target="CB.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="324" Y="384"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LD" Target="CD.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="396" Y="303"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LI" Target="CB.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="301" Y="49"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.LI" Target="CD.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="385" Y="142"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LB" Target="CB.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="148" Y="225"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LB" Target="CI.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="81" Y="321"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LB" Target="CI.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_lf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="71" Y="160"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LD" Target="CB.LD">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="163" Y="393"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LD" Target="CI.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="60" Y="321"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LI" Target="CB.LI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="143" Y="58"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.LI" Target="CI.LB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_la"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="50" Y="163"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.LI" Target="CB.LI">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CD.LI" Target="CD.LI">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CD.LB" Target="CD.LB">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CB.LB" Target="CB.LB">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CB.LD" Target="CB.LD">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CI.LD" Target="CI.LD">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CI.LB" Target="CI.LB">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="EspMaximo_en_bote">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="S0">
+<PointGeometry>
+<Point X="208" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S1">
+<PointGeometry>
+<Point X="400" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="S2">
+<PointGeometry>
+<Point X="592" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="S0" Target="S1">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<SimpleIdentifier Name="bd_ha"/>
+<SimpleIdentifier Name="bd_la"/>
+<SimpleIdentifier Name="bd_ra"/>
+<SimpleIdentifier Name="bi_ca"/>
+<SimpleIdentifier Name="bi_ha"/>
+<SimpleIdentifier Name="bi_la"/>
+<SimpleIdentifier Name="bi_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="-23" Y="-129"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="304" Y="80"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S2">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<SimpleIdentifier Name="bd_ha"/>
+<SimpleIdentifier Name="bd_la"/>
+<SimpleIdentifier Name="bd_ra"/>
+<SimpleIdentifier Name="bi_ca"/>
+<SimpleIdentifier Name="bi_ha"/>
+<SimpleIdentifier Name="bi_la"/>
+<SimpleIdentifier Name="bi_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="-29" Y="-136"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="496" Y="80"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S1" Target="S0">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<SimpleIdentifier Name="bd_hf"/>
+<SimpleIdentifier Name="bd_lf"/>
+<SimpleIdentifier Name="bd_rf"/>
+<SimpleIdentifier Name="bi_cf"/>
+<SimpleIdentifier Name="bi_hf"/>
+<SimpleIdentifier Name="bi_lf"/>
+<SimpleIdentifier Name="bi_rf"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="304" Y="112"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="S2" Target="S1">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<SimpleIdentifier Name="bd_hf"/>
+<SimpleIdentifier Name="bd_lf"/>
+<SimpleIdentifier Name="bd_rf"/>
+<SimpleIdentifier Name="bi_cf"/>
+<SimpleIdentifier Name="bi_hf"/>
+<SimpleIdentifier Name="bi_lf"/>
+<SimpleIdentifier Name="bi_rf"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="496" Y="112"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="Esp_CabraRepollo">
+<Graph>
+<NodeList>
+<SimpleNode Name="CB.RB">
+<PointGeometry>
+<Point X="240" Y="241"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CB.RD">
+<PointGeometry>
+<Point X="211" Y="393"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CB.RI">
+<PointGeometry>
+<Point X="269" Y="90"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD.RB">
+<PointGeometry>
+<Point X="391" Y="272"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD.RD">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="357" Y="416"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CD.RI">
+<PointGeometry>
+<Point X="414" Y="125"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CI.RB">
+<PointGeometry>
+<Point X="88" Y="211"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="CI.RD">
+<PointGeometry>
+<Point X="66" Y="358"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Initial="true" Name="CI.RI">
+<PointGeometry>
+<Point X="122" Y="67"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="CB.RB" Target="CB.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="234" Y="326"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RB" Target="CB.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="267" Y="161"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RB" Target="CD.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="325" Y="247"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RB" Target="CI.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="155" Y="236"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RD" Target="CB.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="213" Y="322"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RD" Target="CD.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="284" Y="432"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RD" Target="CI.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="128" Y="401"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RI" Target="CB.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="245" Y="156"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RI" Target="CD.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bd_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="349" Y="103"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RI" Target="CI.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_cf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="196" Y="51"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RB" Target="CB.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="320" Y="269"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RB" Target="CD.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="400" Y="354"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RB" Target="CD.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="430" Y="198"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RD" Target="CB.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="289" Y="412"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RD" Target="CD.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="379" Y="351"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RI" Target="CB.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="352" Y="82"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RI" Target="CD.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="410" Y="193"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RB" Target="CB.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="159" Y="214"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RB" Target="CI.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="70" Y="290"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RB" Target="CI.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="101" Y="132"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RD" Target="CB.RD">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="131" Y="380"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RD" Target="CI.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="49" Y="285"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RI" Target="CB.RI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="191" Y="71"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CI.RI" Target="CI.RB">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ra"/>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="80" Y="129"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CB.RI" Target="CB.RI">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="289" Y="41"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="CD.RI" Target="CD.RI">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CI.RB" Target="CI.RB">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CB.RB" Target="CB.RB">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CD.RB" Target="CD.RB">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CB.RD" Target="CB.RD">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+<Edge Source="CI.RD" Target="CI.RD">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="EspBoteHombre">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="HF">
+<PointGeometry>
+<Point X="176" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="HA">
+<PointGeometry>
+<Point X="352" Y="112"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="HF" Target="HA">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ha"/>
+<SimpleIdentifier Name="bd_ha"/>
+<LabelGeometry Anchor="NW">
+<Point X="-23" Y="-44"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="264" Y="96"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="HA" Target="HF">
+<LabelBlock>
+<SimpleIdentifier Name="bi_hf"/>
+<SimpleIdentifier Name="bd_hf"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="264" Y="128"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="HA" Target="HA">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="399" Y="72"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="EspConsistenciaBote">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="BI">
+<PointGeometry>
+<Point X="224" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="BD">
+<PointGeometry>
+<Point X="416" Y="96"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="BI" Target="BD">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+<LabelGeometry Anchor="NW">
+<Point X="1" Y="-28"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="320" Y="80"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="BD" Target="BI">
+<LabelBlock>
+<SimpleIdentifier Name="c"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="320" Y="112"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="BD" Target="BD">
+<LabelBlock>
+<SimpleIdentifier Name="bd_ca"/>
+<SimpleIdentifier Name="bd_cf"/>
+<SimpleIdentifier Name="bd_ha"/>
+<SimpleIdentifier Name="bd_hf"/>
+<SimpleIdentifier Name="bd_la"/>
+<SimpleIdentifier Name="bd_lf"/>
+<SimpleIdentifier Name="bd_ra"/>
+<SimpleIdentifier Name="bd_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="19" Y="-14"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="445" Y="51"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="BI" Target="BI">
+<LabelBlock>
+<SimpleIdentifier Name="bi_ca"/>
+<SimpleIdentifier Name="bi_cf"/>
+<SimpleIdentifier Name="bi_ha"/>
+<SimpleIdentifier Name="bi_hf"/>
+<SimpleIdentifier Name="bi_la"/>
+<SimpleIdentifier Name="bi_lf"/>
+<SimpleIdentifier Name="bi_ra"/>
+<SimpleIdentifier Name="bi_rf"/>
+<LabelGeometry Anchor="NW">
+<Point X="-45" Y="-125"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="243" Y="43"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>

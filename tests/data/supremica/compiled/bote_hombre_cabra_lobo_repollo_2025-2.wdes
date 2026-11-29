@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="bote_hombre_cabra_lobo_repollo_2025-2">
+<EventList>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+<Event Kind="PROPOSITION" Name=":forbidden"/>
+<Event Kind="CONTROLLABLE" Name="bd_ca"/>
+<Event Kind="CONTROLLABLE" Name="bd_cf"/>
+<Event Kind="CONTROLLABLE" Name="bd_ha"/>
+<Event Kind="CONTROLLABLE" Name="bd_hf"/>
+<Event Kind="CONTROLLABLE" Name="bd_la"/>
+<Event Kind="CONTROLLABLE" Name="bd_lf"/>
+<Event Kind="CONTROLLABLE" Name="bd_ra"/>
+<Event Kind="CONTROLLABLE" Name="bd_rf"/>
+<Event Kind="CONTROLLABLE" Name="bi_ca"/>
+<Event Kind="CONTROLLABLE" Name="bi_cf"/>
+<Event Kind="CONTROLLABLE" Name="bi_ha"/>
+<Event Kind="CONTROLLABLE" Name="bi_hf"/>
+<Event Kind="CONTROLLABLE" Name="bi_la"/>
+<Event Kind="CONTROLLABLE" Name="bi_lf"/>
+<Event Kind="CONTROLLABLE" Name="bi_ra"/>
+<Event Kind="CONTROLLABLE" Name="bi_rf"/>
+<Event Kind="CONTROLLABLE" Name="c"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="PLANT" Name="bote">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="c"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="BI"/>
+<State Name="BD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="BI" Event="c" Target="BD"/>
+<Transition Source="BD" Event="c" Target="BI"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="hombre">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="bd_ha"/>
+<EventRef Name="bd_hf"/>
+<EventRef Name="bi_ha"/>
+<EventRef Name="bi_hf"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="HI"/>
+<State Name="HB"/>
+<State Name="HD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="HI" Event="bi_ha" Target="HB"/>
+<Transition Source="HB" Event="bd_hf" Target="HD"/>
+<Transition Source="HB" Event="bi_hf" Target="HI"/>
+<Transition Source="HD" Event="bd_ha" Target="HB"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="lobo">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="bd_la"/>
+<EventRef Name="bd_lf"/>
+<EventRef Name="bi_la"/>
+<EventRef Name="bi_lf"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="LI"/>
+<State Name="LB"/>
+<State Name="LD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="LI" Event="bi_la" Target="LB"/>
+<Transition Source="LB" Event="bd_lf" Target="LD"/>
+<Transition Source="LB" Event="bi_lf" Target="LI"/>
+<Transition Source="LD" Event="bd_la" Target="LB"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="cabra">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="bd_ca"/>
+<EventRef Name="bd_cf"/>
+<EventRef Name="bi_ca"/>
+<EventRef Name="bi_cf"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="CI"/>
+<State Name="CB"/>
+<State Name="CD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="CI" Event="bi_ca" Target="CB"/>
+<Transition Source="CB" Event="bd_cf" Target="CD"/>
+<Transition Source="CB" Event="bi_cf" Target="CI"/>
+<Transition Source="CD" Event="bd_ca" Target="CB"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="repollo">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="bd_ra"/>
+<EventRef Name="bd_rf"/>
+<EventRef Name="bi_ra"/>
+<EventRef Name="bi_rf"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="RI"/>
+<State Name="RB"/>
+<State Name="RD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="RI" Event="bi_ra" Target="RB"/>
+<Transition Source="RB" Event="bd_rf" Target="RD"/>
+<Transition Source="RB" Event="bi_rf" Target="RI"/>
+<Transition Source="RD" Event="bd_ra" Target="RB"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="Esp_CabraLobo">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="bd_ca"/>
+<EventRef Name="bd_cf"/>
+<EventRef Name="bd_la"/>
+<EventRef Name="bd_lf"/>
+<EventRef Name="bi_ca"/>
+<EventRef Name="bi_cf"/>
+<EventRef Name="bi_la"/>
+<EventRef Name="bi_lf"/>
+<EventRef Name="c"/>
+</EventRefList>
+<StateList>
+<State Name="CB.LB"/>
+<State Name="CB.LD"/>
+<State Name="CB.LI"/>
+<State Name="CD.LB"/>
+<State Name="CD.LD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="CD.LI"/>
+<State Name="CI.LB"/>
+<State Name="CI.LD"/>
+<State Initial="true" Name="CI.LI"/>
+</StateList>
+<TransitionList>
+<Transition Source="CB.LB" Event="bd_lf" Target="CB.LD"/>
+<Transition Source="CB.LB" Event="bi_lf" Target="CB.LI"/>
+<Transition Source="CB.LB" Event="bd_cf" Target="CD.LB"/>
+<Transition Source="CB.LB" Event="bi_cf" Target="CI.LB"/>
+<Transition Source="CB.LD" Event="bd_la" Target="CB.LB"/>
+<Transition Source="CB.LD" Event="bd_cf" Target="CD.LD"/>
+<Transition Source="CB.LD" Event="bi_cf" Target="CI.LD"/>
+<Transition Source="CB.LI" Event="bi_la" Target="CB.LB"/>
+<Transition Source="CB.LI" Event="bd_cf" Target="CD.LI"/>
+<Transition Source="CB.LI" Event="bi_cf" Target="CI.LI"/>
+<Transition Source="CD.LB" Event="bd_ca" Target="CB.LB"/>
+<Transition Source="CD.LB" Event="bd_lf" Target="CD.LD"/>
+<Transition Source="CD.LB" Event="bi_lf" Target="CD.LI"/>
+<Transition Source="CD.LD" Event="bd_ca" Target="CB.LD"/>
+<Transition Source="CD.LD" Event="bd_la" Target="CD.LB"/>
+<Transition Source="CD.LI" Event="bd_ca" Target="CB.LI"/>
+<Transition Source="CD.LI" Event="bi_la" Target="CD.LB"/>
+<Transition Source="CI.LB" Event="bi_ca" Target="CB.LB"/>
+<Transition Source="CI.LB" Event="bd_lf" Target="CI.LD"/>
+<Transition Source="CI.LB" Event="bi_lf" Target="CI.LI"/>
+<Transition Source="CI.LD" Event="bi_ca" Target="CB.LD"/>
+<Transition Source="CI.LD" Event="bd_la" Target="CI.LB"/>
+<Transition Source="CI.LI" Event="bi_ca" Target="CB.LI"/>
+<Transition Source="CI.LI" Event="bi_la" Target="CI.LB"/>
+<Transition Source="CB.LI" Event="c" Target="CB.LI"/>
+<Transition Source="CD.LI" Event="c" Target="CD.LI"/>
+<Transition Source="CD.LB" Event="c" Target="CD.LB"/>
+<Transition Source="CB.LB" Event="c" Target="CB.LB"/>
+<Transition Source="CB.LD" Event="c" Target="CB.LD"/>
+<Transition Source="CI.LD" Event="c" Target="CI.LD"/>
+<Transition Source="CI.LB" Event="c" Target="CI.LB"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="EspMaximo_en_bote">
+<EventRefList>
+<EventRef Name="bd_ca"/>
+<EventRef Name="bd_cf"/>
+<EventRef Name="bd_ha"/>
+<EventRef Name="bd_hf"/>
+<EventRef Name="bd_la"/>
+<EventRef Name="bd_lf"/>
+<EventRef Name="bd_ra"/>
+<EventRef Name="bd_rf"/>
+<EventRef Name="bi_ca"/>
+<EventRef Name="bi_cf"/>
+<EventRef Name="bi_ha"/>
+<EventRef Name="bi_hf"/>
+<EventRef Name="bi_la"/>
+<EventRef Name="bi_lf"/>
+<EventRef Name="bi_ra"/>
+<EventRef Name="bi_rf"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="S0"/>
+<State Name="S1"/>
+<State Name="S2"/>
+</StateList>
+<TransitionList>
+<Transition Source="S0" Event="bd_ca" Target="S1"/>
+<Transition Source="S0" Event="bd_ha" Target="S1"/>
+<Transition Source="S0" Event="bd_la" Target="S1"/>
+<Transition Source="S0" Event="bd_ra" Target="S1"/>
+<Transition Source="S0" Event="bi_ca" Target="S1"/>
+<Transition Source="S0" Event="bi_ha" Target="S1"/>
+<Transition Source="S0" Event="bi_la" Target="S1"/>
+<Transition Source="S0" Event="bi_ra" Target="S1"/>
+<Transition Source="S1" Event="bd_ca" Target="S2"/>
+<Transition Source="S1" Event="bd_ha" Target="S2"/>
+<Transition Source="S1" Event="bd_la" Target="S2"/>
+<Transition Source="S1" Event="bd_ra" Target="S2"/>
+<Transition Source="S1" Event="bi_ca" Target="S2"/>
+<Transition Source="S1" Event="bi_ha" Target="S2"/>
+<Transition Source="S1" Event="bi_la" Target="S2"/>
+<Transition Source="S1" Event="bi_ra" Target="S2"/>
+<Transition Source="S1" Event="bd_cf" Target="S0"/>
+<Transition Source="S1" Event="bd_hf" Target="S0"/>
+<Transition Source="S1" Event="bd_lf" Target="S0"/>
+<Transition Source="S1" Event="bd_rf" Target="S0"/>
+<Transition Source="S1" Event="bi_cf" Target="S0"/>
+<Transition Source="S1" Event="bi_hf" Target="S0"/>
+<Transition Source="S1" Event="bi_lf" Target="S0"/>
+<Transition Source="S1" Event="bi_rf" Target="S0"/>
+<Transition Source="S2" Event="bd_cf" Target="S1"/>
+<Transition Source="S2" Event="bd_hf" Target="S1"/>
+<Transition Source="S2" Event="bd_lf" Target="S1"/>
+<Transition Source="S2" Event="bd_rf" Target="S1"/>
+<Transition Source="S2" Event="bi_cf" Target="S1"/>
+<Transition Source="S2" Event="bi_hf" Target="S1"/>
+<Transition Source="S2" Event="bi_lf" Target="S1"/>
+<Transition Source="S2" Event="bi_rf" Target="S1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="Esp_CabraRepollo">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="bd_ca"/>
+<EventRef Name="bd_cf"/>
+<EventRef Name="bd_ra"/>
+<EventRef Name="bd_rf"/>
+<EventRef Name="bi_ca"/>
+<EventRef Name="bi_cf"/>
+<EventRef Name="bi_ra"/>
+<EventRef Name="bi_rf"/>
+<EventRef Name="c"/>
+</EventRefList>
+<StateList>
+<State Name="CB.RB"/>
+<State Name="CB.RD"/>
+<State Name="CB.RI"/>
+<State Name="CD.RB"/>
+<State Name="CD.RD">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="CD.RI"/>
+<State Name="CI.RB"/>
+<State Name="CI.RD"/>
+<State Initial="true" Name="CI.RI"/>
+</StateList>
+<TransitionList>
+<Transition Source="CB.RB" Event="bd_rf" Target="CB.RD"/>
+<Transition Source="CB.RB" Event="bi_rf" Target="CB.RI"/>
+<Transition Source="CB.RB" Event="bd_cf" Target="CD.RB"/>
+<Transition Source="CB.RB" Event="bi_cf" Target="CI.RB"/>
+<Transition Source="CB.RD" Event="bd_ra" Target="CB.RB"/>
+<Transition Source="CB.RD" Event="bd_cf" Target="CD.RD"/>
+<Transition Source="CB.RD" Event="bi_cf" Target="CI.RD"/>
+<Transition Source="CB.RI" Event="bi_ra" Target="CB.RB"/>
+<Transition Source="CB.RI" Event="bd_cf" Target="CD.RI"/>
+<Transition Source="CB.RI" Event="bi_cf" Target="CI.RI"/>
+<Transition Source="CD.RB" Event="bd_ca" Target="CB.RB"/>
+<Transition Source="CD.RB" Event="bd_rf" Target="CD.RD"/>
+<Transition Source="CD.RB" Event="bi_rf" Target="CD.RI"/>
+<Transition Source="CD.RD" Event="bd_ca" Target="CB.RD"/>
+<Transition Source="CD.RD" Event="bd_ra" Target="CD.RB"/>
+<Transition Source="CD.RI" Event="bd_ca" Target="CB.RI"/>
+<Transition Source="CD.RI" Event="bi_ra" Target="CD.RB"/>
+<Transition Source="CI.RB" Event="bi_ca" Target="CB.RB"/>
+<Transition Source="CI.RB" Event="bd_rf" Target="CI.RD"/>
+<Transition Source="CI.RB" Event="bi_rf" Target="CI.RI"/>
+<Transition Source="CI.RD" Event="bi_ca" Target="CB.RD"/>
+<Transition Source="CI.RD" Event="bd_ra" Target="CI.RB"/>
+<Transition Source="CI.RI" Event="bi_ca" Target="CB.RI"/>
+<Transition Source="CI.RI" Event="bi_ra" Target="CI.RB"/>
+<Transition Source="CB.RI" Event="c" Target="CB.RI"/>
+<Transition Source="CD.RI" Event="c" Target="CD.RI"/>
+<Transition Source="CI.RB" Event="c" Target="CI.RB"/>
+<Transition Source="CB.RB" Event="c" Target="CB.RB"/>
+<Transition Source="CD.RB" Event="c" Target="CD.RB"/>
+<Transition Source="CB.RD" Event="c" Target="CB.RD"/>
+<Transition Source="CI.RD" Event="c" Target="CI.RD"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="EspBoteHombre">
+<EventRefList>
+<EventRef Name="bd_ha"/>
+<EventRef Name="bd_hf"/>
+<EventRef Name="bi_ha"/>
+<EventRef Name="bi_hf"/>
+<EventRef Name="c"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="HF"/>
+<State Name="HA"/>
+</StateList>
+<TransitionList>
+<Transition Source="HF" Event="bi_ha" Target="HA"/>
+<Transition Source="HF" Event="bd_ha" Target="HA"/>
+<Transition Source="HA" Event="bi_hf" Target="HF"/>
+<Transition Source="HA" Event="bd_hf" Target="HF"/>
+<Transition Source="HA" Event="c" Target="HA"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="EspConsistenciaBote">
+<EventRefList>
+<EventRef Name="bd_ca"/>
+<EventRef Name="bd_cf"/>
+<EventRef Name="bd_ha"/>
+<EventRef Name="bd_hf"/>
+<EventRef Name="bd_la"/>
+<EventRef Name="bd_lf"/>
+<EventRef Name="bd_ra"/>
+<EventRef Name="bd_rf"/>
+<EventRef Name="bi_ca"/>
+<EventRef Name="bi_cf"/>
+<EventRef Name="bi_ha"/>
+<EventRef Name="bi_hf"/>
+<EventRef Name="bi_la"/>
+<EventRef Name="bi_lf"/>
+<EventRef Name="bi_ra"/>
+<EventRef Name="bi_rf"/>
+<EventRef Name="c"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="BI"/>
+<State Name="BD"/>
+</StateList>
+<TransitionList>
+<Transition Source="BI" Event="c" Target="BD"/>
+<Transition Source="BD" Event="c" Target="BI"/>
+<Transition Source="BD" Event="bd_ca" Target="BD"/>
+<Transition Source="BD" Event="bd_cf" Target="BD"/>
+<Transition Source="BD" Event="bd_ha" Target="BD"/>
+<Transition Source="BD" Event="bd_hf" Target="BD"/>
+<Transition Source="BD" Event="bd_la" Target="BD"/>
+<Transition Source="BD" Event="bd_lf" Target="BD"/>
+<Transition Source="BD" Event="bd_ra" Target="BD"/>
+<Transition Source="BD" Event="bd_rf" Target="BD"/>
+<Transition Source="BI" Event="bi_ca" Target="BI"/>
+<Transition Source="BI" Event="bi_cf" Target="BI"/>
+<Transition Source="BI" Event="bi_ha" Target="BI"/>
+<Transition Source="BI" Event="bi_hf" Target="BI"/>
+<Transition Source="BI" Event="bi_la" Target="BI"/>
+<Transition Source="BI" Event="bi_lf" Target="BI"/>
+<Transition Source="BI" Event="bi_ra" Target="BI"/>
+<Transition Source="BI" Event="bi_rf" Target="BI"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

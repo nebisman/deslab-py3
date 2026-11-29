@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="MaquinaBufferMaquina2022-2">
+<EventList>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+<Event Kind="UNCONTROLLABLE" Name="b1"/>
+<Event Kind="UNCONTROLLABLE" Name="b2"/>
+<Event Kind="UNCONTROLLABLE" Name="e1"/>
+<Event Kind="UNCONTROLLABLE" Name="e2"/>
+<Event Kind="CONTROLLABLE" Name="r1"/>
+<Event Kind="CONTROLLABLE" Name="r2"/>
+<Event Kind="CONTROLLABLE" Name="s1"/>
+<Event Kind="CONTROLLABLE" Name="s2"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="PLANT" Name="Maquina1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="b1"/>
+<EventRef Name="e1"/>
+<EventRef Name="r1"/>
+<EventRef Name="s1"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="O1"/>
+<State Name="C1"/>
+</StateList>
+<TransitionList>
+<Transition Source="D1" Event="s1" Target="O1"/>
+<Transition Source="O1" Event="e1" Target="D1"/>
+<Transition Source="O1" Event="b1" Target="C1"/>
+<Transition Source="C1" Event="r1" Target="D1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="Maquina2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="b2"/>
+<EventRef Name="e2"/>
+<EventRef Name="r2"/>
+<EventRef Name="s2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="O1"/>
+<State Name="C1"/>
+</StateList>
+<TransitionList>
+<Transition Source="D1" Event="s2" Target="O1"/>
+<Transition Source="O1" Event="e2" Target="D1"/>
+<Transition Source="O1" Event="b2" Target="C1"/>
+<Transition Source="C1" Event="r2" Target="D1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="E12">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e1"/>
+<EventRef Name="s1"/>
+<EventRef Name="s2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="B0">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="B0" Event="e1" Target="B1"/>
+<Transition Source="B1" Event="s2" Target="B0"/>
+<Transition Source="B0" Event="s1" Target="B0"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="E34">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="b2"/>
+<EventRef Name="r1"/>
+<EventRef Name="r2"/>
+<EventRef Name="s1"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="S00">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="S10">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="S00" Event="b2" Target="S10"/>
+<Transition Source="S10" Event="r2" Target="S00"/>
+<Transition Source="S00" Event="s1" Target="S00"/>
+<Transition Source="S00" Event="r1" Target="S00"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

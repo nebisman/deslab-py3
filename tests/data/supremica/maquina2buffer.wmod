@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="maquina2buffer">
+<B:Comment>Classical example. The specification is uncontrollable. Neat example of where 'supervisor reduction' works perfectly. Try modular controllability synthesis, with 'purge' and 'supervisor reduction'.</B:Comment>
+<EventDeclList>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+<EventDecl Kind="PROPOSITION" Name=":forbidden"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Breakdown1"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Breakdown2"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="End1"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="End2"/>
+<EventDecl Kind="CONTROLLABLE" Name="Repair1"/>
+<EventDecl Kind="CONTROLLABLE" Name="Repair2"/>
+<EventDecl Kind="CONTROLLABLE" Name="Start1"/>
+<EventDecl Kind="CONTROLLABLE" Name="Start2"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="SPEC" Name="Buffer">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="Empty">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+</SimpleNode>
+<SimpleNode Name="Full"/>
+</NodeList>
+<EdgeList>
+<Edge Source="Empty" Target="Full">
+<LabelBlock>
+<SimpleIdentifier Name="End1"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Full" Target="Empty">
+<LabelBlock>
+<SimpleIdentifier Name="Start2"/>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="PrioritizeRepairOfMachine2">
+<Graph>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="Machine2">
+<Graph>
+<NodeList>
+<SimpleNode Name="Down2"/>
+<SimpleNode Initial="true" Name="Idle2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+</SimpleNode>
+<SimpleNode Name="Processing2"/>
+</NodeList>
+<EdgeList>
+<Edge Source="Down2" Target="Idle2">
+<LabelBlock>
+<SimpleIdentifier Name="Repair2"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Idle2" Target="Processing2">
+<LabelBlock>
+<SimpleIdentifier Name="Start2"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Processing2" Target="Down2">
+<LabelBlock>
+<SimpleIdentifier Name="Breakdown2"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Processing2" Target="Idle2">
+<LabelBlock>
+<SimpleIdentifier Name="End2"/>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="Machine1">
+<Graph>
+<NodeList>
+<SimpleNode Name="Down1"/>
+<SimpleNode Initial="true" Name="Idle1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+</SimpleNode>
+<SimpleNode Name="Processing1"/>
+</NodeList>
+<EdgeList>
+<Edge Source="Down1" Target="Idle1">
+<LabelBlock>
+<SimpleIdentifier Name="Repair1"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Idle1" Target="Processing1">
+<LabelBlock>
+<SimpleIdentifier Name="Start1"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Processing1" Target="Down1">
+<LabelBlock>
+<SimpleIdentifier Name="Breakdown1"/>
+</LabelBlock>
+</Edge>
+<Edge Source="Processing1" Target="Idle1">
+<LabelBlock>
+<SimpleIdentifier Name="End1"/>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>
