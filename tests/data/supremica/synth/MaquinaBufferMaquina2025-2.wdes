@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="sup">
+<EventList>
+<Event Kind="UNCONTROLLABLE" Name="b1"/>
+<Event Kind="UNCONTROLLABLE" Name="b2"/>
+<Event Kind="UNCONTROLLABLE" Name="e1"/>
+<Event Kind="UNCONTROLLABLE" Name="e2"/>
+<Event Kind="CONTROLLABLE" Name="r1"/>
+<Event Kind="CONTROLLABLE" Name="r2"/>
+<Event Kind="CONTROLLABLE" Name="s1"/>
+<Event Kind="CONTROLLABLE" Name="s2"/>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="SUPERVISOR" Name="sup">
+<EventRefList>
+<EventRef Name="b1"/>
+<EventRef Name="b2"/>
+<EventRef Name="e1"/>
+<EventRef Name="e2"/>
+<EventRef Name="r1"/>
+<EventRef Name="r2"/>
+<EventRef Name="s1"/>
+<EventRef Name="s2"/>
+<EventRef Name=":accepting"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="S:0">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="S:1"/>
+<State Name="S:2"/>
+<State Name="S:3">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="S:4"/>
+<State Name="S:5"/>
+<State Name="S:6"/>
+<State Name="S:7"/>
+<State Name="S:8"/>
+<State Name="S:9"/>
+<State Name="S:10"/>
+<State Name="S:11"/>
+</StateList>
+<TransitionList>
+<Transition Source="S:0" Event="s1" Target="S:1"/>
+<Transition Source="S:1" Event="b1" Target="S:2"/>
+<Transition Source="S:1" Event="e1" Target="S:3"/>
+<Transition Source="S:2" Event="r1" Target="S:0"/>
+<Transition Source="S:3" Event="s2" Target="S:4"/>
+<Transition Source="S:4" Event="b2" Target="S:5"/>
+<Transition Source="S:4" Event="e2" Target="S:0"/>
+<Transition Source="S:4" Event="s1" Target="S:6"/>
+<Transition Source="S:5" Event="r2" Target="S:0"/>
+<Transition Source="S:6" Event="b1" Target="S:8"/>
+<Transition Source="S:6" Event="b2" Target="S:11"/>
+<Transition Source="S:6" Event="e1" Target="S:9"/>
+<Transition Source="S:6" Event="e2" Target="S:1"/>
+<Transition Source="S:7" Event="r2" Target="S:3"/>
+<Transition Source="S:8" Event="b2" Target="S:10"/>
+<Transition Source="S:8" Event="e2" Target="S:2"/>
+<Transition Source="S:8" Event="r1" Target="S:4"/>
+<Transition Source="S:9" Event="b2" Target="S:7"/>
+<Transition Source="S:9" Event="e2" Target="S:3"/>
+<Transition Source="S:10" Event="r2" Target="S:2"/>
+<Transition Source="S:11" Event="b1" Target="S:10"/>
+<Transition Source="S:11" Event="e1" Target="S:7"/>
+<Transition Source="S:11" Event="r2" Target="S:1"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="sup">
+<EventList>
+<Event Kind="UNCONTROLLABLE" Name="b1"/>
+<Event Kind="UNCONTROLLABLE" Name="b2"/>
+<Event Kind="CONTROLLABLE" Name="a1"/>
+<Event Kind="CONTROLLABLE" Name="a2"/>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="SUPERVISOR" Name="sup">
+<EventRefList>
+<EventRef Name="b1"/>
+<EventRef Name="b2"/>
+<EventRef Name="a1"/>
+<EventRef Name="a2"/>
+<EventRef Name=":accepting"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="S:0">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="S:1"/>
+<State Name="S:2"/>
+<State Name="S:3"/>
+<State Name="S:4"/>
+<State Name="S:5"/>
+</StateList>
+<TransitionList>
+<Transition Source="S:0" Event="a1" Target="S:1"/>
+<Transition Source="S:1" Event="b1" Target="S:2"/>
+<Transition Source="S:2" Event="a2" Target="S:3"/>
+<Transition Source="S:3" Event="b2" Target="S:0"/>
+<Transition Source="S:3" Event="a1" Target="S:4"/>
+<Transition Source="S:4" Event="b1" Target="S:5"/>
+<Transition Source="S:4" Event="b2" Target="S:1"/>
+<Transition Source="S:5" Event="b2" Target="S:2"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

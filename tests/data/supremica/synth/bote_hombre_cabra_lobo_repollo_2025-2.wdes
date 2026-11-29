@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="sup">
+<EventList>
+<Event Kind="CONTROLLABLE" Name="bd_ca"/>
+<Event Kind="CONTROLLABLE" Name="bd_cf"/>
+<Event Kind="CONTROLLABLE" Name="bd_ha"/>
+<Event Kind="CONTROLLABLE" Name="bd_hf"/>
+<Event Kind="CONTROLLABLE" Name="bd_la"/>
+<Event Kind="CONTROLLABLE" Name="bd_lf"/>
+<Event Kind="CONTROLLABLE" Name="bd_ra"/>
+<Event Kind="CONTROLLABLE" Name="bd_rf"/>
+<Event Kind="CONTROLLABLE" Name="bi_ca"/>
+<Event Kind="CONTROLLABLE" Name="bi_cf"/>
+<Event Kind="CONTROLLABLE" Name="bi_ha"/>
+<Event Kind="CONTROLLABLE" Name="bi_hf"/>
+<Event Kind="CONTROLLABLE" Name="bi_la"/>
+<Event Kind="CONTROLLABLE" Name="bi_lf"/>
+<Event Kind="CONTROLLABLE" Name="bi_ra"/>
+<Event Kind="CONTROLLABLE" Name="bi_rf"/>
+<Event Kind="CONTROLLABLE" Name="c"/>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="SUPERVISOR" Name="sup">
+<EventRefList>
+<EventRef Name="bd_ca"/>
+<EventRef Name="bd_cf"/>
+<EventRef Name="bd_ha"/>
+<EventRef Name="bd_hf"/>
+<EventRef Name="bd_la"/>
+<EventRef Name="bd_lf"/>
+<EventRef Name="bd_ra"/>
+<EventRef Name="bd_rf"/>
+<EventRef Name="bi_ca"/>
+<EventRef Name="bi_cf"/>
+<EventRef Name="bi_ha"/>
+<EventRef Name="bi_hf"/>
+<EventRef Name="bi_la"/>
+<EventRef Name="bi_lf"/>
+<EventRef Name="bi_ra"/>
+<EventRef Name="bi_rf"/>
+<EventRef Name="c"/>
+<EventRef Name=":accepting"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="S:0"/>
+<State Name="S:1"/>
+<State Name="S:2"/>
+<State Name="S:3"/>
+<State Name="S:4"/>
+<State Name="S:5"/>
+<State Name="S:6"/>
+<State Name="S:7"/>
+<State Name="S:8"/>
+<State Name="S:9"/>
+<State Name="S:10"/>
+<State Name="S:11"/>
+<State Name="S:12"/>
+<State Name="S:13"/>
+<State Name="S:14"/>
+<State Name="S:15"/>
+<State Name="S:16"/>
+<State Name="S:17"/>
+<State Name="S:18"/>
+<State Name="S:19"/>
+<State Name="S:20"/>
+<State Name="S:21"/>
+<State Name="S:22"/>
+<State Name="S:23"/>
+<State Name="S:24"/>
+<State Name="S:25"/>
+<State Name="S:26"/>
+<State Name="S:27"/>
+<State Name="S:28"/>
+<State Name="S:29"/>
+<State Name="S:30"/>
+<State Name="S:31"/>
+<State Name="S:32"/>
+<State Name="S:33"/>
+<State Name="S:34"/>
+<State Name="S:35"/>
+<State Name="S:36"/>
+<State Name="S:37"/>
+<State Name="S:38"/>
+<State Name="S:39"/>
+<State Name="S:40"/>
+<State Name="S:41"/>
+<State Name="S:42"/>
+<State Name="S:43"/>
+<State Name="S:44"/>
+<State Name="S:45"/>
+<State Name="S:46">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="S:47"/>
+<State Name="S:48"/>
+<State Name="S:49"/>
+<State Name="S:50"/>
+<State Name="S:51"/>
+<State Name="S:52"/>
+<State Name="S:53"/>
+<State Name="S:54"/>
+<State Name="S:55"/>
+<State Name="S:56"/>
+<State Name="S:57"/>
+<State Name="S:58"/>
+<State Name="S:59"/>
+<State Name="S:60"/>
+<State Name="S:61"/>
+<State Name="S:62"/>
+<State Name="S:63"/>
+<State Name="S:64"/>
+<State Name="S:65"/>
+<State Name="S:66"/>
+<State Name="S:67"/>
+<State Name="S:68"/>
+<State Name="S:69"/>
+<State Name="S:70"/>
+<State Name="S:71"/>
+</StateList>
+<TransitionList>
+<Transition Source="S:0" Event="bi_ca" Target="S:1"/>
+<Transition Source="S:0" Event="bi_ha" Target="S:2"/>
+<Transition Source="S:0" Event="bi_la" Target="S:3"/>
+<Transition Source="S:0" Event="bi_ra" Target="S:4"/>
+<Transition Source="S:1" Event="bi_cf" Target="S:0"/>
+<Transition Source="S:1" Event="bi_ha" Target="S:10"/>
+<Transition Source="S:1" Event="bi_la" Target="S:8"/>
+<Transition Source="S:1" Event="bi_ra" Target="S:5"/>
+<Transition Source="S:2" Event="bi_ca" Target="S:10"/>
+<Transition Source="S:2" Event="bi_hf" Target="S:0"/>
+<Transition Source="S:2" Event="bi_la" Target="S:9"/>
+<Transition Source="S:2" Event="bi_ra" Target="S:6"/>
+<Transition Source="S:3" Event="bi_ca" Target="S:8"/>
+<Transition Source="S:3" Event="bi_ha" Target="S:9"/>
+<Transition Source="S:3" Event="bi_lf" Target="S:0"/>
+<Transition Source="S:3" Event="bi_ra" Target="S:7"/>
+<Transition Source="S:4" Event="bi_ca" Target="S:5"/>
+<Transition Source="S:4" Event="bi_ha" Target="S:6"/>
+<Transition Source="S:4" Event="bi_la" Target="S:7"/>
+<Transition Source="S:4" Event="bi_rf" Target="S:0"/>
+<Transition Source="S:5" Event="bi_cf" Target="S:4"/>
+<Transition Source="S:5" Event="bi_rf" Target="S:1"/>
+<Transition Source="S:6" Event="bi_hf" Target="S:4"/>
+<Transition Source="S:6" Event="bi_rf" Target="S:2"/>
+<Transition Source="S:7" Event="bi_lf" Target="S:4"/>
+<Transition Source="S:7" Event="bi_rf" Target="S:3"/>
+<Transition Source="S:8" Event="bi_cf" Target="S:3"/>
+<Transition Source="S:8" Event="bi_lf" Target="S:1"/>
+<Transition Source="S:9" Event="bi_hf" Target="S:3"/>
+<Transition Source="S:9" Event="bi_lf" Target="S:2"/>
+<Transition Source="S:10" Event="bi_cf" Target="S:2"/>
+<Transition Source="S:10" Event="bi_hf" Target="S:1"/>
+<Transition Source="S:10" Event="c" Target="S:11"/>
+<Transition Source="S:11" Event="bd_cf" Target="S:12"/>
+<Transition Source="S:11" Event="bd_hf" Target="S:13"/>
+<Transition Source="S:11" Event="c" Target="S:10"/>
+<Transition Source="S:12" Event="bd_ca" Target="S:11"/>
+<Transition Source="S:12" Event="bd_hf" Target="S:14"/>
+<Transition Source="S:12" Event="c" Target="S:15"/>
+<Transition Source="S:13" Event="bd_cf" Target="S:14"/>
+<Transition Source="S:13" Event="bd_ha" Target="S:11"/>
+<Transition Source="S:14" Event="bd_ca" Target="S:13"/>
+<Transition Source="S:14" Event="bd_ha" Target="S:12"/>
+<Transition Source="S:15" Event="bi_hf" Target="S:16"/>
+<Transition Source="S:15" Event="bi_la" Target="S:17"/>
+<Transition Source="S:15" Event="bi_ra" Target="S:18"/>
+<Transition Source="S:15" Event="c" Target="S:12"/>
+<Transition Source="S:16" Event="bi_ha" Target="S:15"/>
+<Transition Source="S:16" Event="bi_la" Target="S:71"/>
+<Transition Source="S:16" Event="bi_ra" Target="S:19"/>
+<Transition Source="S:17" Event="bi_hf" Target="S:71"/>
+<Transition Source="S:17" Event="bi_lf" Target="S:15"/>
+<Transition Source="S:17" Event="c" Target="S:68"/>
+<Transition Source="S:18" Event="bi_hf" Target="S:19"/>
+<Transition Source="S:18" Event="bi_rf" Target="S:15"/>
+<Transition Source="S:18" Event="c" Target="S:20"/>
+<Transition Source="S:19" Event="bi_ha" Target="S:18"/>
+<Transition Source="S:19" Event="bi_la" Target="S:70"/>
+<Transition Source="S:19" Event="bi_rf" Target="S:16"/>
+<Transition Source="S:20" Event="bd_hf" Target="S:21"/>
+<Transition Source="S:20" Event="bd_rf" Target="S:22"/>
+<Transition Source="S:20" Event="c" Target="S:18"/>
+<Transition Source="S:21" Event="bd_ca" Target="S:26"/>
+<Transition Source="S:21" Event="bd_ha" Target="S:20"/>
+<Transition Source="S:21" Event="bd_rf" Target="S:24"/>
+<Transition Source="S:22" Event="bd_ca" Target="S:23"/>
+<Transition Source="S:22" Event="bd_hf" Target="S:24"/>
+<Transition Source="S:22" Event="bd_ra" Target="S:20"/>
+<Transition Source="S:23" Event="bd_cf" Target="S:22"/>
+<Transition Source="S:23" Event="bd_hf" Target="S:25"/>
+<Transition Source="S:23" Event="c" Target="S:27"/>
+<Transition Source="S:24" Event="bd_ca" Target="S:25"/>
+<Transition Source="S:24" Event="bd_ha" Target="S:22"/>
+<Transition Source="S:24" Event="bd_ra" Target="S:21"/>
+<Transition Source="S:25" Event="bd_cf" Target="S:24"/>
+<Transition Source="S:25" Event="bd_ha" Target="S:23"/>
+<Transition Source="S:25" Event="bd_ra" Target="S:26"/>
+<Transition Source="S:26" Event="bd_cf" Target="S:21"/>
+<Transition Source="S:26" Event="bd_rf" Target="S:25"/>
+<Transition Source="S:27" Event="bi_cf" Target="S:28"/>
+<Transition Source="S:27" Event="bi_hf" Target="S:29"/>
+<Transition Source="S:27" Event="c" Target="S:23"/>
+<Transition Source="S:28" Event="bi_ca" Target="S:27"/>
+<Transition Source="S:28" Event="bi_hf" Target="S:30"/>
+<Transition Source="S:28" Event="bi_la" Target="S:33"/>
+<Transition Source="S:29" Event="bi_cf" Target="S:30"/>
+<Transition Source="S:29" Event="bi_ha" Target="S:27"/>
+<Transition Source="S:29" Event="bi_la" Target="S:31"/>
+<Transition Source="S:30" Event="bi_ca" Target="S:29"/>
+<Transition Source="S:30" Event="bi_ha" Target="S:28"/>
+<Transition Source="S:30" Event="bi_la" Target="S:32"/>
+<Transition Source="S:31" Event="bi_cf" Target="S:32"/>
+<Transition Source="S:31" Event="bi_lf" Target="S:29"/>
+<Transition Source="S:32" Event="bi_ca" Target="S:31"/>
+<Transition Source="S:32" Event="bi_ha" Target="S:33"/>
+<Transition Source="S:32" Event="bi_lf" Target="S:30"/>
+<Transition Source="S:33" Event="bi_hf" Target="S:32"/>
+<Transition Source="S:33" Event="bi_lf" Target="S:28"/>
+<Transition Source="S:33" Event="c" Target="S:34"/>
+<Transition Source="S:34" Event="bd_hf" Target="S:35"/>
+<Transition Source="S:34" Event="bd_lf" Target="S:36"/>
+<Transition Source="S:34" Event="c" Target="S:33"/>
+<Transition Source="S:35" Event="bd_ha" Target="S:34"/>
+<Transition Source="S:35" Event="bd_lf" Target="S:37"/>
+<Transition Source="S:35" Event="bd_ra" Target="S:69"/>
+<Transition Source="S:36" Event="bd_hf" Target="S:37"/>
+<Transition Source="S:36" Event="bd_la" Target="S:34"/>
+<Transition Source="S:36" Event="bd_ra" Target="S:38"/>
+<Transition Source="S:36" Event="c" Target="S:39"/>
+<Transition Source="S:37" Event="bd_ha" Target="S:36"/>
+<Transition Source="S:37" Event="bd_la" Target="S:35"/>
+<Transition Source="S:37" Event="bd_ra" Target="S:54"/>
+<Transition Source="S:38" Event="bd_hf" Target="S:54"/>
+<Transition Source="S:38" Event="bd_rf" Target="S:36"/>
+<Transition Source="S:38" Event="c" Target="S:55"/>
+<Transition Source="S:39" Event="bi_ca" Target="S:40"/>
+<Transition Source="S:39" Event="bi_hf" Target="S:41"/>
+<Transition Source="S:39" Event="c" Target="S:36"/>
+<Transition Source="S:40" Event="bi_cf" Target="S:39"/>
+<Transition Source="S:40" Event="bi_hf" Target="S:42"/>
+<Transition Source="S:40" Event="c" Target="S:43"/>
+<Transition Source="S:41" Event="bi_ca" Target="S:42"/>
+<Transition Source="S:41" Event="bi_ha" Target="S:39"/>
+<Transition Source="S:42" Event="bi_cf" Target="S:41"/>
+<Transition Source="S:42" Event="bi_ha" Target="S:40"/>
+<Transition Source="S:43" Event="bd_cf" Target="S:44"/>
+<Transition Source="S:43" Event="bd_hf" Target="S:45"/>
+<Transition Source="S:43" Event="c" Target="S:40"/>
+<Transition Source="S:44" Event="bd_ca" Target="S:43"/>
+<Transition Source="S:44" Event="bd_hf" Target="S:46"/>
+<Transition Source="S:44" Event="bd_la" Target="S:53"/>
+<Transition Source="S:44" Event="bd_ra" Target="S:50"/>
+<Transition Source="S:45" Event="bd_cf" Target="S:46"/>
+<Transition Source="S:45" Event="bd_ha" Target="S:43"/>
+<Transition Source="S:45" Event="bd_la" Target="S:47"/>
+<Transition Source="S:45" Event="bd_ra" Target="S:48"/>
+<Transition Source="S:46" Event="bd_ca" Target="S:45"/>
+<Transition Source="S:46" Event="bd_ha" Target="S:44"/>
+<Transition Source="S:46" Event="bd_la" Target="S:52"/>
+<Transition Source="S:46" Event="bd_ra" Target="S:49"/>
+<Transition Source="S:47" Event="bd_cf" Target="S:52"/>
+<Transition Source="S:47" Event="bd_lf" Target="S:45"/>
+<Transition Source="S:48" Event="bd_cf" Target="S:49"/>
+<Transition Source="S:48" Event="bd_rf" Target="S:45"/>
+<Transition Source="S:49" Event="bd_ca" Target="S:48"/>
+<Transition Source="S:49" Event="bd_ha" Target="S:50"/>
+<Transition Source="S:49" Event="bd_la" Target="S:51"/>
+<Transition Source="S:49" Event="bd_rf" Target="S:46"/>
+<Transition Source="S:50" Event="bd_hf" Target="S:49"/>
+<Transition Source="S:50" Event="bd_rf" Target="S:44"/>
+<Transition Source="S:51" Event="bd_lf" Target="S:49"/>
+<Transition Source="S:51" Event="bd_rf" Target="S:52"/>
+<Transition Source="S:52" Event="bd_ca" Target="S:47"/>
+<Transition Source="S:52" Event="bd_ha" Target="S:53"/>
+<Transition Source="S:52" Event="bd_lf" Target="S:46"/>
+<Transition Source="S:52" Event="bd_ra" Target="S:51"/>
+<Transition Source="S:53" Event="bd_hf" Target="S:52"/>
+<Transition Source="S:53" Event="bd_lf" Target="S:44"/>
+<Transition Source="S:54" Event="bd_ha" Target="S:38"/>
+<Transition Source="S:54" Event="bd_la" Target="S:69"/>
+<Transition Source="S:54" Event="bd_rf" Target="S:37"/>
+<Transition Source="S:55" Event="bi_hf" Target="S:56"/>
+<Transition Source="S:55" Event="bi_rf" Target="S:57"/>
+<Transition Source="S:55" Event="c" Target="S:38"/>
+<Transition Source="S:56" Event="bi_ca" Target="S:61"/>
+<Transition Source="S:56" Event="bi_ha" Target="S:55"/>
+<Transition Source="S:56" Event="bi_rf" Target="S:59"/>
+<Transition Source="S:57" Event="bi_ca" Target="S:58"/>
+<Transition Source="S:57" Event="bi_hf" Target="S:59"/>
+<Transition Source="S:57" Event="bi_ra" Target="S:55"/>
+<Transition Source="S:58" Event="bi_cf" Target="S:57"/>
+<Transition Source="S:58" Event="bi_hf" Target="S:60"/>
+<Transition Source="S:58" Event="c" Target="S:62"/>
+<Transition Source="S:59" Event="bi_ca" Target="S:60"/>
+<Transition Source="S:59" Event="bi_ha" Target="S:57"/>
+<Transition Source="S:59" Event="bi_ra" Target="S:56"/>
+<Transition Source="S:60" Event="bi_cf" Target="S:59"/>
+<Transition Source="S:60" Event="bi_ha" Target="S:58"/>
+<Transition Source="S:60" Event="bi_ra" Target="S:61"/>
+<Transition Source="S:61" Event="bi_cf" Target="S:56"/>
+<Transition Source="S:61" Event="bi_rf" Target="S:60"/>
+<Transition Source="S:62" Event="bd_cf" Target="S:63"/>
+<Transition Source="S:62" Event="bd_hf" Target="S:64"/>
+<Transition Source="S:62" Event="c" Target="S:58"/>
+<Transition Source="S:63" Event="bd_ca" Target="S:62"/>
+<Transition Source="S:63" Event="bd_hf" Target="S:65"/>
+<Transition Source="S:63" Event="bd_la" Target="S:68"/>
+<Transition Source="S:64" Event="bd_cf" Target="S:65"/>
+<Transition Source="S:64" Event="bd_ha" Target="S:62"/>
+<Transition Source="S:64" Event="bd_la" Target="S:66"/>
+<Transition Source="S:65" Event="bd_ca" Target="S:64"/>
+<Transition Source="S:65" Event="bd_ha" Target="S:63"/>
+<Transition Source="S:65" Event="bd_la" Target="S:67"/>
+<Transition Source="S:66" Event="bd_cf" Target="S:67"/>
+<Transition Source="S:66" Event="bd_lf" Target="S:64"/>
+<Transition Source="S:67" Event="bd_ca" Target="S:66"/>
+<Transition Source="S:67" Event="bd_ha" Target="S:68"/>
+<Transition Source="S:67" Event="bd_lf" Target="S:65"/>
+<Transition Source="S:68" Event="bd_hf" Target="S:67"/>
+<Transition Source="S:68" Event="bd_lf" Target="S:63"/>
+<Transition Source="S:68" Event="c" Target="S:17"/>
+<Transition Source="S:69" Event="bd_lf" Target="S:54"/>
+<Transition Source="S:69" Event="bd_rf" Target="S:35"/>
+<Transition Source="S:70" Event="bi_lf" Target="S:19"/>
+<Transition Source="S:70" Event="bi_rf" Target="S:71"/>
+<Transition Source="S:71" Event="bi_ha" Target="S:17"/>
+<Transition Source="S:71" Event="bi_lf" Target="S:16"/>
+<Transition Source="S:71" Event="bi_ra" Target="S:70"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

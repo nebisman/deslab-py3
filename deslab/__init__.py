@@ -63,6 +63,7 @@ from . import toolboxes
 from .toolboxes.diagnosis import *
 from .toolboxes.supervisory import *
 from .toolboxes.codegen import *
+from .toolboxes.supremica import *
 
 # adding readwrite
 from . import readwrite

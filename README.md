@@ -8,6 +8,9 @@
 **Control supervisorio (dos máquinas y un buffer):** [notebooks/DESlab_Colab_supervisorio.ipynb](notebooks/DESlab_Colab_supervisorio.ipynb)
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nebisman/deslab-py3/blob/main/notebooks/DESlab_Colab_supervisorio.ipynb)
 
+**Supremica y DESlab:** [notebooks/DESlab_supremica.ipynb](notebooks/DESlab_supremica.ipynb)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nebisman/deslab-py3/blob/main/notebooks/DESlab_supremica.ipynb)
+
 **Del modelo al PLC:** [Pequeña factoría sin fallas](notebooks/pequena_factoria_sin_fallas.ipynb).
 El notebook explica los supuestos, la síntesis y verificación del supervisor, el mapa de
 entradas/salidas, el rearme de los comandos y todos los parámetros del generador OpenPLC.
@@ -95,6 +98,63 @@ Dé siempre `Sigcon`, los eventos controlables, en la definición de cada autóm
 DESlab considera controlables todos los eventos, y la composición paralela hereda esa
 clasificación. `Sigcon=[]` también se toma como omitido; para un autómata sin eventos
 controlables use `Sigcon=set()`.
+
+## Modelos de Supremica
+
+`supremica_to_deslab`, del toolbox [`deslab/toolboxes/supremica.py`](deslab/toolboxes/supremica.py),
+convierte un archivo de [Supremica](https://supremica.org) en autómatas de DESlab:
+
+```python
+from deslab import *
+
+G_list, SPEC_list, SUP_list = supremica_to_deslab('Maquina_simple_2025.wmod')
+M1, M2 = G_list[:2]          # componentes PLANT
+E12, = SPEC_list             # componentes SPEC
+SUP, = SUP_list              # componentes SUPERVISOR
+K = supcontrollable(M1 // M2 // E12, M1 // M2)
+print(are_isomorphic(K, SUP))   # True
+```
+
+Lee módulos `.wmod`, los que guarda el IDE de Supremica, y archivos `.wdes`, como el supervisor que
+calcula `wcheck -synth -o`. Cada lista conserva el orden del archivo. La conversión sigue al
+compilador de Supremica:
+
+- los autómatas, sus estados y sus eventos conservan sus nombres, y los dibujos los muestran como
+  Supremica, sin interpretar `_` o `^` como LaTeX;
+- los eventos de un autómata son los de sus arcos y sus eventos bloqueados;
+- `Sigcon` son los eventos `CONTROLLABLE` y `Sigobs` los que no se declaran `Observable="false"`;
+- los estados marcados son los que tienen `:accepting`. Si ningún estado lo tiene, todos son marcados.
+
+DESlab no tiene estados prohibidos: los estados con `:forbidden` se conservan como estados comunes,
+con una advertencia, y `forbidden='remove'` los elimina con sus transiciones. Los componentes
+`PROPERTY` se omiten. Si Supremica rechaza el archivo, la conversión no se detiene: un arco sin eventos se omite y
+un componente sin estado inicial da el autómata vacío, ambos con una advertencia
+(`SupremicaWarning`). Los autómatas extendidos (variables, guardas y acciones), los bloques
+`foreach`, los nodos de grupo y las instancias de módulos no se convierten.
+`deslab_to_supremica` hace lo contrario: escribe plantas, especificaciones y supervisores de DESlab
+como un módulo que se abre en Supremica.
+
+```python
+deslab_to_supremica([M1, M2], [E12], [K], 'dos_maquinas.wmod')
+```
+
+Los estados de una composición, que en DESlab son tuplas como `('D1', 'D1', 'B0')`, se escriben como
+los nombra Supremica, `D1.D1.B0`, y los nombres en LaTeX de los autómatas pasan a texto. Supremica
+declara una sola vez si cada evento es controlable: el módulo usa la clasificación de las plantas,
+la misma que usa `supcontrollable(H, G)`, y advierte si los autómatas no coinciden. El módulo trae la
+posición de los estados y de las transiciones, calculada con graphviz, para que el editor de
+Supremica lo muestre ordenado. Un autómata sin estados marcados, con varios estados iniciales o vacío
+se escribe de modo que Supremica lo interprete igual que DESlab. Los autómatas con transiciones
+épsilon no se pueden escribir, porque Supremica no las tiene.
+
+La ayuda completa está en `help(supremica_to_deslab)` y `help(deslab_to_supremica)`. El notebook
+[DESlab_supremica.ipynb](notebooks/DESlab_supremica.ipynb) convierte los modelos de
+[`tests/data/supremica`](tests/data/supremica), sintetiza sus supervisores en DESlab y los compara
+con los de Supremica, y escribe un modelo de DESlab como módulo de Supremica. La prueba
+[`tests/test_supremica.py`](tests/test_supremica.py) compara la conversión de esos modelos con los
+autómatas que compila Supremica y el supervisor que calcula DESlab con el que sintetiza Supremica;
+comprueba que los módulos que escribe DESlab se leen de nuevo iguales, que Supremica los compila
+como los autómatas de DESlab y que sintetiza con ellos el mismo supervisor; y ejecuta el notebook.
 
 ## Generación de Structured Text para OpenPLC
 

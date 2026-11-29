@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="factory">
+<EventList>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+<Event Kind="CONTROLLABLE" Name="e1"/>
+<Event Kind="UNCONTROLLABLE" Name="e2"/>
+<Event Kind="CONTROLLABLE" Name="e3"/>
+<Event Kind="UNCONTROLLABLE" Name="e4"/>
+<Event Kind="CONTROLLABLE" Name="e5"/>
+<Event Kind="UNCONTROLLABLE" Name="e60"/>
+<Event Kind="UNCONTROLLABLE" Name="e62"/>
+<Event Kind="UNCONTROLLABLE" Name="e80"/>
+<Event Kind="UNCONTROLLABLE" Name="e82"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="PLANT" Name="G">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e1"/>
+<EventRef Name="e2"/>
+<EventRef Name="e3"/>
+<EventRef Name="e4"/>
+<EventRef Name="e5"/>
+<EventRef Name="e60"/>
+<EventRef Name="e62"/>
+<EventRef Name="e80"/>
+<EventRef Name="e82"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="x0.y0.z0">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="x0.y0.z1"/>
+<State Name="x0.y0.z2"/>
+<State Name="x0.y0.z3"/>
+<State Name="x0.y1.z0"/>
+<State Name="x0.y1.z1"/>
+<State Name="x0.y1.z2"/>
+<State Name="x0.y1.z3"/>
+<State Name="x1.y0.z0"/>
+<State Name="x1.y0.z1"/>
+<State Name="x1.y0.z2"/>
+<State Name="x1.y0.z3"/>
+<State Name="x1.y1.z0"/>
+<State Name="x1.y1.z1"/>
+<State Name="x1.y1.z2"/>
+<State Name="x1.y1.z3"/>
+</StateList>
+<TransitionList>
+<Transition Source="x0.y0.z0" Event="e5" Target="x0.y0.z1"/>
+<Transition Source="x0.y0.z0" Event="e3" Target="x0.y1.z0"/>
+<Transition Source="x0.y0.z0" Event="e1" Target="x1.y0.z0"/>
+<Transition Source="x0.y0.z1" Event="e60" Target="x0.y0.z2"/>
+<Transition Source="x0.y0.z1" Event="e80" Target="x0.y0.z3"/>
+<Transition Source="x0.y0.z1" Event="e3" Target="x0.y1.z1"/>
+<Transition Source="x0.y0.z1" Event="e1" Target="x1.y0.z1"/>
+<Transition Source="x0.y0.z2" Event="e62" Target="x0.y0.z0"/>
+<Transition Source="x0.y0.z2" Event="e3" Target="x0.y1.z2"/>
+<Transition Source="x0.y0.z2" Event="e1" Target="x1.y0.z2"/>
+<Transition Source="x0.y0.z3" Event="e82" Target="x0.y0.z0"/>
+<Transition Source="x0.y0.z3" Event="e3" Target="x0.y1.z3"/>
+<Transition Source="x0.y0.z3" Event="e1" Target="x1.y0.z3"/>
+<Transition Source="x0.y1.z0" Event="e4" Target="x0.y0.z0"/>
+<Transition Source="x0.y1.z0" Event="e5" Target="x0.y1.z1"/>
+<Transition Source="x0.y1.z0" Event="e1" Target="x1.y1.z0"/>
+<Transition Source="x0.y1.z1" Event="e4" Target="x0.y0.z1"/>
+<Transition Source="x0.y1.z1" Event="e60" Target="x0.y1.z2"/>
+<Transition Source="x0.y1.z1" Event="e80" Target="x0.y1.z3"/>
+<Transition Source="x0.y1.z1" Event="e1" Target="x1.y1.z1"/>
+<Transition Source="x0.y1.z2" Event="e4" Target="x0.y0.z2"/>
+<Transition Source="x0.y1.z2" Event="e62" Target="x0.y1.z0"/>
+<Transition Source="x0.y1.z2" Event="e1" Target="x1.y1.z2"/>
+<Transition Source="x0.y1.z3" Event="e4" Target="x0.y0.z3"/>
+<Transition Source="x0.y1.z3" Event="e82" Target="x0.y1.z0"/>
+<Transition Source="x0.y1.z3" Event="e1" Target="x1.y1.z3"/>
+<Transition Source="x1.y0.z0" Event="e2" Target="x0.y0.z0"/>
+<Transition Source="x1.y0.z0" Event="e5" Target="x1.y0.z1"/>
+<Transition Source="x1.y0.z0" Event="e3" Target="x1.y1.z0"/>
+<Transition Source="x1.y0.z1" Event="e2" Target="x0.y0.z1"/>
+<Transition Source="x1.y0.z1" Event="e60" Target="x1.y0.z2"/>
+<Transition Source="x1.y0.z1" Event="e80" Target="x1.y0.z3"/>
+<Transition Source="x1.y0.z1" Event="e3" Target="x1.y1.z1"/>
+<Transition Source="x1.y0.z2" Event="e2" Target="x0.y0.z2"/>
+<Transition Source="x1.y0.z2" Event="e62" Target="x1.y0.z0"/>
+<Transition Source="x1.y0.z2" Event="e3" Target="x1.y1.z2"/>
+<Transition Source="x1.y0.z3" Event="e2" Target="x0.y0.z3"/>
+<Transition Source="x1.y0.z3" Event="e82" Target="x1.y0.z0"/>
+<Transition Source="x1.y0.z3" Event="e3" Target="x1.y1.z3"/>
+<Transition Source="x1.y1.z0" Event="e2" Target="x0.y1.z0"/>
+<Transition Source="x1.y1.z0" Event="e4" Target="x1.y0.z0"/>
+<Transition Source="x1.y1.z0" Event="e5" Target="x1.y1.z1"/>
+<Transition Source="x1.y1.z1" Event="e2" Target="x0.y1.z1"/>
+<Transition Source="x1.y1.z1" Event="e4" Target="x1.y0.z1"/>
+<Transition Source="x1.y1.z1" Event="e60" Target="x1.y1.z2"/>
+<Transition Source="x1.y1.z1" Event="e80" Target="x1.y1.z3"/>
+<Transition Source="x1.y1.z2" Event="e2" Target="x0.y1.z2"/>
+<Transition Source="x1.y1.z2" Event="e4" Target="x1.y0.z2"/>
+<Transition Source="x1.y1.z2" Event="e62" Target="x1.y1.z0"/>
+<Transition Source="x1.y1.z3" Event="e2" Target="x0.y1.z3"/>
+<Transition Source="x1.y1.z3" Event="e4" Target="x1.y0.z3"/>
+<Transition Source="x1.y1.z3" Event="e82" Target="x1.y1.z0"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="H_{spec,1}">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e2"/>
+<EventRef Name="e3"/>
+<EventRef Name="e82"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="xh10">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="xh11">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="xh10" Event="e2" Target="xh11"/>
+<Transition Source="xh10" Event="e82" Target="xh11"/>
+<Transition Source="xh11" Event="e3" Target="xh10"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="H_{spec,2}">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e4"/>
+<EventRef Name="e5"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="xh20">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="xh21">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="xh20" Event="e4" Target="xh21"/>
+<Transition Source="xh21" Event="e5" Target="xh20"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SUPERVISOR" Name="K^{↑C}">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e1"/>
+<EventRef Name="e2"/>
+<EventRef Name="e3"/>
+<EventRef Name="e4"/>
+<EventRef Name="e5"/>
+<EventRef Name="e60"/>
+<EventRef Name="e62"/>
+<EventRef Name="e80"/>
+<EventRef Name="e82"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="x0.y0.z0.xh10.xh20">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="x0.y0.z0.xh10.xh21">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="x0.y0.z0.xh11.xh20">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="x0.y0.z0.xh11.xh21">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="x0.y0.z1.xh10.xh20"/>
+<State Name="x0.y0.z2.xh10.xh20"/>
+<State Name="x0.y0.z2.xh10.xh21"/>
+<State Name="x0.y0.z2.xh11.xh20"/>
+<State Name="x0.y0.z2.xh11.xh21"/>
+<State Name="x0.y0.z3.xh10.xh20"/>
+<State Name="x0.y1.z0.xh10.xh20"/>
+<State Name="x0.y1.z0.xh11.xh20"/>
+<State Name="x0.y1.z2.xh10.xh20"/>
+<State Name="x0.y1.z2.xh11.xh20"/>
+<State Name="x1.y0.z0.xh10.xh20"/>
+<State Name="x1.y0.z0.xh10.xh21"/>
+<State Name="x1.y0.z2.xh10.xh20"/>
+<State Name="x1.y0.z2.xh10.xh21"/>
+<State Name="x1.y1.z0.xh10.xh20"/>
+<State Name="x1.y1.z2.xh10.xh20"/>
+</StateList>
+<TransitionList>
+<Transition Source="x0.y0.z0.xh10.xh20" Event="e1" Target="x1.y0.z0.xh10.xh20"/>
+<Transition Source="x0.y0.z0.xh10.xh21" Event="e5" Target="x0.y0.z1.xh10.xh20"/>
+<Transition Source="x0.y0.z0.xh10.xh21" Event="e1" Target="x1.y0.z0.xh10.xh21"/>
+<Transition Source="x0.y0.z0.xh11.xh20" Event="e3" Target="x0.y1.z0.xh10.xh20"/>
+<Transition Source="x0.y0.z1.xh10.xh20" Event="e60" Target="x0.y0.z2.xh10.xh20"/>
+<Transition Source="x0.y0.z1.xh10.xh20" Event="e80" Target="x0.y0.z3.xh10.xh20"/>
+<Transition Source="x0.y0.z2.xh10.xh20" Event="e62" Target="x0.y0.z0.xh10.xh20"/>
+<Transition Source="x0.y0.z2.xh10.xh20" Event="e1" Target="x1.y0.z2.xh10.xh20"/>
+<Transition Source="x0.y0.z2.xh10.xh21" Event="e62" Target="x0.y0.z0.xh10.xh21"/>
+<Transition Source="x0.y0.z2.xh10.xh21" Event="e1" Target="x1.y0.z2.xh10.xh21"/>
+<Transition Source="x0.y0.z2.xh11.xh20" Event="e62" Target="x0.y0.z0.xh11.xh20"/>
+<Transition Source="x0.y0.z2.xh11.xh20" Event="e3" Target="x0.y1.z2.xh10.xh20"/>
+<Transition Source="x0.y0.z2.xh11.xh21" Event="e62" Target="x0.y0.z0.xh11.xh21"/>
+<Transition Source="x0.y0.z3.xh10.xh20" Event="e82" Target="x0.y0.z0.xh11.xh20"/>
+<Transition Source="x0.y1.z0.xh10.xh20" Event="e4" Target="x0.y0.z0.xh10.xh21"/>
+<Transition Source="x0.y1.z0.xh10.xh20" Event="e1" Target="x1.y1.z0.xh10.xh20"/>
+<Transition Source="x0.y1.z0.xh11.xh20" Event="e4" Target="x0.y0.z0.xh11.xh21"/>
+<Transition Source="x0.y1.z2.xh10.xh20" Event="e4" Target="x0.y0.z2.xh10.xh21"/>
+<Transition Source="x0.y1.z2.xh10.xh20" Event="e62" Target="x0.y1.z0.xh10.xh20"/>
+<Transition Source="x0.y1.z2.xh10.xh20" Event="e1" Target="x1.y1.z2.xh10.xh20"/>
+<Transition Source="x0.y1.z2.xh11.xh20" Event="e4" Target="x0.y0.z2.xh11.xh21"/>
+<Transition Source="x0.y1.z2.xh11.xh20" Event="e62" Target="x0.y1.z0.xh11.xh20"/>
+<Transition Source="x1.y0.z0.xh10.xh20" Event="e2" Target="x0.y0.z0.xh11.xh20"/>
+<Transition Source="x1.y0.z0.xh10.xh21" Event="e2" Target="x0.y0.z0.xh11.xh21"/>
+<Transition Source="x1.y0.z2.xh10.xh20" Event="e2" Target="x0.y0.z2.xh11.xh20"/>
+<Transition Source="x1.y0.z2.xh10.xh20" Event="e62" Target="x1.y0.z0.xh10.xh20"/>
+<Transition Source="x1.y0.z2.xh10.xh21" Event="e2" Target="x0.y0.z2.xh11.xh21"/>
+<Transition Source="x1.y0.z2.xh10.xh21" Event="e62" Target="x1.y0.z0.xh10.xh21"/>
+<Transition Source="x1.y1.z0.xh10.xh20" Event="e2" Target="x0.y1.z0.xh11.xh20"/>
+<Transition Source="x1.y1.z0.xh10.xh20" Event="e4" Target="x1.y0.z0.xh10.xh21"/>
+<Transition Source="x1.y1.z2.xh10.xh20" Event="e2" Target="x0.y1.z2.xh11.xh20"/>
+<Transition Source="x1.y1.z2.xh10.xh20" Event="e4" Target="x1.y0.z2.xh10.xh21"/>
+<Transition Source="x1.y1.z2.xh10.xh20" Event="e62" Target="x1.y1.z0.xh10.xh20"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

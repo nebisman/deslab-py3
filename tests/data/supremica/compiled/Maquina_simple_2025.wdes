@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="Maquina_simple_2025">
+<EventList>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+<Event Kind="PROPOSITION" Name=":forbidden"/>
+<Event Kind="UNCONTROLLABLE" Name="b1"/>
+<Event Kind="UNCONTROLLABLE" Name="b2"/>
+<Event Kind="UNCONTROLLABLE" Name="e1"/>
+<Event Kind="UNCONTROLLABLE" Name="e2"/>
+<Event Kind="CONTROLLABLE" Name="r1"/>
+<Event Kind="CONTROLLABLE" Name="r2"/>
+<Event Kind="CONTROLLABLE" Name="s1"/>
+<Event Kind="CONTROLLABLE" Name="s2"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="PLANT" Name="Maquina1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e1"/>
+<EventRef Name="s1"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="O1"/>
+</StateList>
+<TransitionList>
+<Transition Source="D1" Event="s1" Target="O1"/>
+<Transition Source="O1" Event="e1" Target="D1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="Maquina2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e2"/>
+<EventRef Name="s2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="O1"/>
+</StateList>
+<TransitionList>
+<Transition Source="D1" Event="s2" Target="O1"/>
+<Transition Source="O1" Event="e2" Target="D1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="E12">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e1"/>
+<EventRef Name="s2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="B0">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="B0" Event="e1" Target="B1"/>
+<Transition Source="B1" Event="s2" Target="B0"/>
+<Transition Source="B1" Event="e1" Target="B2"/>
+<Transition Source="B2" Event="s2" Target="B1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="PLANT" Name="E12||Maquina1||Maquina2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name=":forbidden"/>
+<EventRef Name="e1"/>
+<EventRef Name="e2"/>
+<EventRef Name="s1"/>
+<EventRef Name="s2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="B0.D1.D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B0.D1.O1"/>
+<State Name="B0.O1.D1"/>
+<State Name="B0.O1.O1"/>
+<State Name="B1.D1.D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B1.D1.O1"/>
+<State Name="B1.O1.D1"/>
+<State Name="B1.O1.O1"/>
+<State Name="B2.D1.D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B2.D1.O1"/>
+<State Name="B2.O1.D1">
+<EventRefList>
+<EventRef Name=":forbidden"/>
+</EventRefList>
+</State>
+<State Name="B2.O1.O1">
+<EventRefList>
+<EventRef Name=":forbidden"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="B0.D1.D1" Event="s1" Target="B0.O1.D1"/>
+<Transition Source="B0.D1.O1" Event="e2" Target="B0.D1.D1"/>
+<Transition Source="B0.D1.O1" Event="s1" Target="B0.O1.O1"/>
+<Transition Source="B0.O1.D1" Event="e1" Target="B1.D1.D1"/>
+<Transition Source="B0.O1.O1" Event="e2" Target="B0.O1.D1"/>
+<Transition Source="B0.O1.O1" Event="e1" Target="B1.D1.O1"/>
+<Transition Source="B1.D1.D1" Event="s2" Target="B0.D1.O1"/>
+<Transition Source="B1.D1.D1" Event="s1" Target="B1.O1.D1"/>
+<Transition Source="B1.D1.O1" Event="e2" Target="B1.D1.D1"/>
+<Transition Source="B1.D1.O1" Event="s1" Target="B1.O1.O1"/>
+<Transition Source="B1.O1.D1" Event="s2" Target="B0.O1.O1"/>
+<Transition Source="B1.O1.D1" Event="e1" Target="B2.D1.D1"/>
+<Transition Source="B1.O1.O1" Event="e2" Target="B1.O1.D1"/>
+<Transition Source="B1.O1.O1" Event="e1" Target="B2.D1.O1"/>
+<Transition Source="B2.D1.D1" Event="s2" Target="B1.D1.O1"/>
+<Transition Source="B2.D1.D1" Event="s1" Target="B2.O1.D1"/>
+<Transition Source="B2.D1.O1" Event="e2" Target="B2.D1.D1"/>
+<Transition Source="B2.D1.O1" Event="s1" Target="B2.O1.O1"/>
+<Transition Source="B2.O1.D1" Event="s2" Target="B1.O1.O1"/>
+<Transition Source="B2.O1.O1" Event="e2" Target="B2.O1.D1"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SUPERVISOR" Name="SUP">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="e1"/>
+<EventRef Name="e2"/>
+<EventRef Name="s1"/>
+<EventRef Name="s2"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="B0.D1.D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B0.D1.O1"/>
+<State Name="B0.O1.D1"/>
+<State Name="B0.O1.O1"/>
+<State Name="B1.D1.D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B1.D1.O1"/>
+<State Name="B1.O1.D1"/>
+<State Name="B1.O1.O1"/>
+<State Name="B2.D1.D1">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+<State Name="B2.D1.O1"/>
+</StateList>
+<TransitionList>
+<Transition Source="B0.D1.D1" Event="s1" Target="B0.O1.D1"/>
+<Transition Source="B0.D1.O1" Event="e2" Target="B0.D1.D1"/>
+<Transition Source="B0.D1.O1" Event="s1" Target="B0.O1.O1"/>
+<Transition Source="B0.O1.D1" Event="e1" Target="B1.D1.D1"/>
+<Transition Source="B0.O1.O1" Event="e2" Target="B0.O1.D1"/>
+<Transition Source="B0.O1.O1" Event="e1" Target="B1.D1.O1"/>
+<Transition Source="B1.D1.D1" Event="s2" Target="B0.D1.O1"/>
+<Transition Source="B1.D1.D1" Event="s1" Target="B1.O1.D1"/>
+<Transition Source="B1.D1.O1" Event="e2" Target="B1.D1.D1"/>
+<Transition Source="B1.D1.O1" Event="s1" Target="B1.O1.O1"/>
+<Transition Source="B1.O1.D1" Event="s2" Target="B0.O1.O1"/>
+<Transition Source="B1.O1.D1" Event="e1" Target="B2.D1.D1"/>
+<Transition Source="B1.O1.O1" Event="e2" Target="B1.O1.D1"/>
+<Transition Source="B1.O1.O1" Event="e1" Target="B2.D1.O1"/>
+<Transition Source="B2.D1.D1" Event="s2" Target="B1.D1.O1"/>
+<Transition Source="B2.D1.O1" Event="e2" Target="B2.D1.D1"/>
+</TransitionList>
+</Automaton>
+</AutomataList>
+</ProductDES>

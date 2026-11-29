@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductDES xmlns="http://waters.sourceforge.net/xsd/des" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="special">
+<EventList>
+<Event Kind="CONTROLLABLE" Name="1"/>
+<Event Kind="UNCONTROLLABLE" Name="2"/>
+<Event Kind="PROPOSITION" Name=":accepting"/>
+<Event Kind="CONTROLLABLE" Name="a"/>
+<Event Kind="UNCONTROLLABLE" Name="b"/>
+<Event Kind="UNCONTROLLABLE" Observable="false" Name="u"/>
+</EventList>
+<AutomataList>
+<Automaton Kind="PLANT" Name="G">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="a"/>
+<EventRef Name="b"/>
+<EventRef Name="u"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="x0"/>
+<State Name="x1"/>
+<State Name="x2">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="x0" Event="a" Target="x0"/>
+<Transition Source="x0" Event="u" Target="x1"/>
+<Transition Source="x1" Event="a" Target="x2"/>
+<Transition Source="x2" Event="b" Target="x0"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="Obs">
+<EventRefList>
+<EventRef Name=":accepting"/>
+<EventRef Name="a"/>
+<EventRef Name="b"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="{x0,x1}"/>
+<State Name="{x0,x1,x2}">
+<EventRefList>
+<EventRef Name=":accepting"/>
+</EventRefList>
+</State>
+</StateList>
+<TransitionList>
+<Transition Source="{x0,x1}" Event="a" Target="{x0,x1,x2}"/>
+<Transition Source="{x0,x1,x2}" Event="b" Target="{x0,x1}"/>
+<Transition Source="{x0,x1,x2}" Event="a" Target="{x0,x1,x2}"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SPEC" Name="N">
+<EventRefList>
+<EventRef Name="1"/>
+<EventRef Name="2"/>
+<EventRef Name=":accepting"/>
+</EventRefList>
+<StateList>
+<State Initial="true" Name="x0"/>
+<State Initial="true" Name="x1"/>
+</StateList>
+<TransitionList>
+<Transition Source="x0" Event="1" Target="x0"/>
+<Transition Source="x0" Event="1" Target="x1"/>
+<Transition Source="x1" Event="2" Target="x0"/>
+</TransitionList>
+</Automaton>
+<Automaton Kind="SUPERVISOR" Name="SUP1">
+</Automaton>
+</AutomataList>
+</ProductDES>
